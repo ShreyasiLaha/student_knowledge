@@ -3,7 +3,8 @@ Flask Web Application for Student Knowledge-Based Expert System
 College-level Artificial Intelligence Micro-Project
 """
 
-from flask import Flask, render_template, request, jsonify, redirect, url_for
+import os
+from flask import Flask, render_template, request, jsonify
 from expert_engine import (
     validate_student_inputs,
     run_inference,
@@ -13,8 +14,14 @@ from expert_engine import (
     SAMPLE_DATA
 )
 
-app = Flask(__name__)
-app.config['SECRET_KEY'] = 'student-expert-system-ai-secret-key-2026'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static')
+)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'student-expert-system-ai-secret-key-2026')
 
 
 @app.route('/')
@@ -177,12 +184,25 @@ def knowledge():
     )
 
 
+@app.route('/api/health', methods=['GET'])
+def api_health():
+    """Health check endpoint for production deployments."""
+    return jsonify({"status": "ok", "rules": len(KNOWLEDGE_BASE)})
+
+
 @app.errorhandler(404)
 def page_not_found(e):
-    return render_template('index.html', error_msg="Page not found. Redirected to Home."), 404
+    return render_template(
+        'index.html',
+        rules_count=len(KNOWLEDGE_BASE),
+        samples=SAMPLE_DATA,
+        error_msg="Page not found. Redirected to Home."
+    ), 404
 
 
 if __name__ == '__main__':
-    # Run development server on port 5000
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Run development server locally
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    app.run(host='0.0.0.0', port=port, debug=debug)
 

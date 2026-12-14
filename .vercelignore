@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.git/
+.gitignore
+AI_108.pdf
+student_expert_system.py
+test_app.py
+test_engine.py
+README.md
+.pytest_cache/

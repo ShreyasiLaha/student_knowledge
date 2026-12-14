@@ -256,6 +256,31 @@ class TestWebApp(unittest.TestCase):
         self.assertIn("turning-page", html)
         self.assertIn("bottom-loading-track", html)
 
+    def test_api_health_and_404(self):
+        health = self.client.get('/api/health')
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.get_json()['status'], 'ok')
+        self.assertEqual(health.get_json()['rules'], 8)
+
+        missing = self.client.get('/nonexistent-route-check')
+        self.assertEqual(missing.status_code, 404)
+        self.assertIn("8 Rules", missing.data.decode('utf-8'))
+
+    def test_vercel_entrypoint_and_config(self):
+        import os
+        from api.index import app as vercel_app
+        client = vercel_app.test_client()
+        self.assertEqual(client.get('/').status_code, 200)
+        css_resp = client.get('/static/css/style.css')
+        self.assertEqual(css_resp.status_code, 200)
+        css_resp.close()
+
+        vercel_cfg_path = os.path.join(os.path.dirname(__file__), 'vercel.json')
+        with open(vercel_cfg_path, 'r', encoding='utf-8') as f:
+            cfg = json.load(f)
+        self.assertEqual(cfg['rewrites'][0]['destination'], '/api/index')
+        self.assertIn('api/index.py', cfg['functions'])
+
 
 if __name__ == '__main__':
     unittest.main()
