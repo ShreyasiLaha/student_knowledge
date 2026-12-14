@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Student Knowledge-Based Expert System{% endblock %}</title>
+  <meta name="description" content="College-level Artificial Intelligence Expert System for Student Academic Evaluation and Personalized Recommendations using Predicate Logic and Forward Chaining.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Floating Warm Yellow Ambient Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Turning Book Pages Loading Screen -->
+  <div id="bookPageLoader" class="book-loader-overlay" role="status" aria-live="polite" aria-label="Loading Student Knowledge-Based Expert System">
+    <div class="book-loader-stage">
+      <div class="book-3d" aria-hidden="true">
+        <div class="book-cover">
+          <div class="book-spine"></div>
+          <div class="book-base-page left">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line med"></div>
+          </div>
+          <div class="book-base-page right">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+          </div>
+        </div>
+        <div class="book-turning-pages">
+          <div class="turning-page p1">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+            <div class="page-line short"></div>
+          </div>
+          <div class="turning-page p2">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+          </div>
+          <div class="turning-page p3">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line med"></div>
+          </div>
+          <div class="turning-page p4">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="book-loader-title">Student Knowledge-Based Expert System</div>
+        <div id="bookLoaderSub" class="book-loader-sub">Loading Knowledge Base &amp; Inference Engine...</div>
+      </div>
+    </div>
+
+    <!-- Bottom Loading Line -->
+    <div class="bottom-loading-wrap">
+      <div class="bottom-loading-meta">
+        <span id="bottomLoaderStatus">Initializing 8 Production Rules...</span>
+        <span id="bottomLoaderPct">0%</span>
+      </div>
+      <div class="bottom-loading-track">
+        <div id="bottomLoaderFill" class="bottom-loading-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="brand">
+        <div class="brand-icon">ES</div>
+        <div class="brand-text">
+          <h1>Student Expert System</h1>
+          <span>AI Academic Evaluation Engine</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="{{ url_for('index') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+          <li><a href="{{ url_for('dashboard') }}" class="{% if request.path == '/dashboard' %}active{% endif %}">Analysis Dashboard</a></li>
+          <li><a href="{{ url_for('smart_analysis') }}" class="{% if request.path == '/smart-analysis' %}active{% endif %}">Smart Analysis</a></li>
+          <li><a href="{{ url_for('knowledge') }}" class="{% if request.path == '/knowledge' %}active{% endif %}">Knowledge Base & AI</a></li>
+          <li><a href="{{ url_for('dashboard') }}" class="btn-nav">Analyze Student</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main class="main-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-icon" style="width: 32px; height: 32px; font-size: 0.95rem;">ES</div>
+          <div>
+            <div style="font-weight: 700; color: #ffffff;">Student Knowledge-Based Expert System</div>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Artificial Intelligence Micro-Project &bull; Rule-Based Reasoning</div>
+          </div>
+        </div>
+
+        <ul class="footer-nav">
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+          <li><a href="{{ url_for('smart_analysis') }}">Smart Analysis</a></li>
+          <li><a href="{{ url_for('knowledge') }}">Knowledge Base</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Student Knowledge-Based Expert System. Built with Python Flask &amp; Forward Chaining.</div>
+        <div>College AI Academic Project &bull; Predicate Logic &bull; Zero Black-Box APIs</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const loader = document.getElementById('bookPageLoader');
+      const fill = document.getElementById('bottomLoaderFill');
+      const pctText = document.getElementById('bottomLoaderPct');
+      const statusText = document.getElementById('bottomLoaderStatus');
+      if (!loader || !fill || !pctText) return;
+
+      const stages = [
+        { pct: 28, msg: 'Loading Predicate Logic Rules...' },
+        { pct: 64, msg: 'Preparing Working Memory & Facts...' },
+        { pct: 92, msg: 'Starting Forward-Chaining Engine...' },
+        { pct: 100, msg: 'Ready' }
+      ];
+
+      let progress = 0;
+      const startTime = performance.now();
+      const minDuration = 1150;
+
+      const timer = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+        const target = Math.min(100, Math.round((elapsed / minDuration) * 100));
+        progress = Math.max(progress, target);
+        fill.style.width = progress + '%';
+        pctText.textContent = progress + '%';
+
+        if (statusText) {
+          for (const st of stages) {
+            if (progress <= st.pct) {
+              statusText.textContent = st.msg;
+              break;
+            }
+          }
+        }
+
+        if (progress >= 100 && document.readyState === 'complete') {
+          clearInterval(timer);
+          setTimeout(() => {
+            loader.classList.add('is-hidden');
+            loader.setAttribute('aria-hidden', 'true');
+          }, 180);
+        }
+      }, 40);
+
+      // Failsafe so loader never stays stuck
+      setTimeout(() => {
+        clearInterval(timer);
+        fill.style.width = '100%';
+        pctText.textContent = '100%';
+        loader.classList.add('is-hidden');
+        loader.setAttribute('aria-hidden', 'true');
+      }, 2600);
+
+      // Subtle staggered entrance reveal for bento cards
+      const animTargets = document.querySelectorAll('.card, .workflow-bento-card');
+      if ('IntersectionObserver' in window && animTargets.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        animTargets.forEach((el, idx) => {
+          el.style.animationDelay = ((idx % 6) * 65) + 'ms';
+          obs.observe(el);
+        });
+      }
+    })();
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

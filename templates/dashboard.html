@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Knowledge-Based Expert System{% endblock %}
+
+{% block content %}
+<div class="section-header left" style="margin-bottom: 1.75rem;">
+  <span class="section-tag">Interactive Evaluation</span>
+  <h1 class="section-title">Student Analysis Dashboard</h1>
+  <p class="section-desc">
+    Enter academic performance indicators to trigger predicate generation, visual diagnostics, and forward-chaining inference.
+  </p>
+</div>
+
+<div class="dashboard-grid">
+  <!-- Left Column: Input Form Card -->
+  <aside>
+    <div class="form-card">
+      <div class="form-header">
+        <h2>Student Input Form</h2>
+        <p>Provide the 5 required parameters for expert inference</p>
+      </div>
+
+      <!-- Error Alert Box -->
+      <div id="formAlert">
+        {% if error %}
+        <div class="alert alert-danger">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>{{ error }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <form id="studentAnalysisForm" method="POST" action="{{ url_for('dashboard') }}" novalidate>
+        <!-- 1. Student Name -->
+        <div class="form-group">
+          <label class="form-label" for="studentName">
+            <span>Student Name</span>
+            <span class="form-label-hint">Optional (Defaults to "Student")</span>
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            name="name"
+            class="form-input"
+            placeholder="e.g., Riya, Arjun..."
+            value="{{ form_values.name if form_values else '' }}"
+          >
+        </div>
+
+        <!-- 2. Attendance Percentage -->
+        <div class="form-group">
+          <label class="form-label" for="studentAttendance">
+            <span>Attendance Percentage (%)</span>
+            <span class="form-label-hint">Range: 0 – 100</span>
+          </label>
+          <input
+            type="number"
+            id="studentAttendance"
+            name="attendance"
+            class="form-input"
+            placeholder="e.g., 85"
+            min="0"
+            max="100"
+            step="any"
+            required
+            value="{{ form_values.attendance if form_values else '' }}"
+          >
+        </div>
+
+        <!-- 3. Average Marks -->
+        <div class="form-group">
+          <label class="form-label" for="studentMarks">
+            <span>Average Marks (%)</span>
+            <span class="form-label-hint">Range: 0 – 100</span>
+          </label>
+          <input
+            type="number"
+            id="studentMarks"
+            name="marks"
+            class="form-input"
+            placeholder="e.g., 78"
+            min="0"
+            max="100"
+            step="any"
+            required
+            value="{{ form_values.marks if form_values else '' }}"
+          >
+        </div>
+
+        <!-- 4. Study Hours Per Day -->
+        <div class="form-group">
+          <label class="form-label" for="studentStudyHours">
+            <span>Study Hours Per Day (hrs)</span>
+            <span class="form-label-hint">Range: 0 – 24</span>
+          </label>
+          <input
+            type="number"
+            id="studentStudyHours"
+            name="study_hours"
+            class="form-input"
+            placeholder="e.g., 4"
+            min="0"
+            max="24"
+            step="any"
+            required
+            value="{{ form_values.study_hours if form_values else '' }}"
+          >
+        </div>
+
+        <!-- 5. Assignments Submitted -->
+        <div class="form-group">
+          <label class="form-label" for="studentAssignments">
+            <span>Assignments Submitted</span>
+            <span class="form-label-hint">Yes / No</span>
+          </label>
+          <select id="studentAssignments" name="assignments" class="form-select" required>
+            <option value="Yes" {% if form_values and form_values.assignments == 'Yes' %}selected{% endif %}>Yes (Assignments Done)</option>
+            <option value="No" {% if form_values and form_values.assignments == 'No' %}selected{% endif %}>No (Assignments Pending)</option>
+          </select>
+        </div>
+
+        <!-- Action Buttons: Analyze & Clear -->
+        <div class="form-actions">
+          <button type="submit" id="btnAnalyze" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span>Analyze</span>
+          </button>
+          <button type="button" id="btnClear" class="btn btn-secondary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Clear</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Sample Demonstration Data -->
+      <div class="sample-presets">
+        <div class="sample-presets-title">Sample Demonstration Records</div>
+        <p style="font-size: 0.76rem; color: #64748b; margin-bottom: 0.65rem;">
+          Click any benchmark profile to populate and run inference:
+        </p>
+        <div class="preset-buttons">
+          {% for s in samples %}
+          <button
+            type="button"
+            class="btn-preset btn-load-sample"
+            data-sample-id="{{ s.id }}"
+            title="{{ s.description }}"
+          >
+            <span class="btn-preset-name">{{ s.name }} ({{ s.attendance }}%, {{ s.marks }}m)</span>
+            <span class="btn-preset-desc">&rarr; {{ s.expected_status }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Column: Analysis Results Container -->
+  <section id="resultsContainer" class="results-container">
+    {% if not result %}
+    <!-- Empty State Placeholder -->
+    <div id="emptyStateCard" class="empty-results-card">
+      <div class="empty-icon">
+        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <h3>Ready for Academic Analysis</h3>
+      <p style="max-width: 450px; margin: 0 auto 1.5rem; font-size: 0.94rem;">
+        Submit the student form on the left or choose a <strong>Sample Demonstration Record</strong> to view live metric gauges, predicate facts, fired rules, and personalized recommendations.
+      </p>
+      <div style="display: inline-flex; gap: 0.6rem; font-size: 0.8rem; color: #475569; background: #ffffff; border: 1px solid rgba(15,23,42,0.08); padding: 0.45rem 1rem; border-radius: 9999px;">
+        <span>8 Production Rules</span> &bull;
+        <span>Forward Chaining</span> &bull;
+        <span>Predicate Logic</span>
+      </div>
+    </div>
+    {% else %}
+    <!-- Server-rendered Results when POST occurred -->
+    <div id="serverResults" class="animate-in">
+      {% set att_tone = 'success' if result.inputs.attendance >= 75 else 'danger' %}
+      {% set marks_tone = 'success' if result.inputs.marks >= 75 else ('info' if result.inputs.marks >= 50 else 'danger') %}
+      {% set hours_tone = 'success' if result.inputs.study_hours >= 3 else 'warning' %}
+      {% set assign_tone = 'success' if result.inputs.assignments == 'Yes' else 'danger' %}
+      {% set circ = 219.91 %}
+      {% set att_offset = circ * (1 - (result.inputs.attendance / 100)) %}
+      {% set marks_offset = circ * (1 - (result.inputs.marks / 100)) %}
+      {% set hours_pct = (result.inputs.study_hours / 12) * 100 %}
+      {% if hours_pct > 100 %}{% set hours_pct = 100 %}{% endif %}
+      {% set hours_offset = circ * (1 - (hours_pct / 100)) %}
+
+      <!-- A. Overall Student Status & Interactive Metric Gauges -->
+      <div class="status-card status-{{ result.status_tone }}">
+        <div class="status-header">
+          <div>
+            <div class="student-tag">Overall Student Status</div>
+            <div class="student-display-name">{{ result.student_name }}</div>
+          </div>
+          <div class="status-badge status-{{ result.status_tone }}">
+            <span>{{ result.overall_status }}</span>
+          </div>
+        </div>
+
+        <!-- Visual Gauges Bento Grid -->
+        <div class="gauges-grid">
+          <!-- Attendance Gauge -->
+          <div class="gauge-card">
+            <div class="gauge-svg-wrap">
+              <svg class="gauge-svg" viewBox="0 0 88 88">
+                <circle class="gauge-track" cx="44" cy="44" r="35"></circle>
+                <circle class="gauge-fill tone-{{ att_tone }}" cx="44" cy="44" r="35" stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ att_offset|round(2) }}"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-value">{{ result.inputs.attendance }}%</span>
+                <span class="gauge-unit">Target &ge;75%</span>
+              </div>
+            </div>
+            <div class="gauge-label">Attendance</div>
+            <span class="gauge-chip tone-{{ att_tone }}">{{ 'HighAttendance' if result.inputs.attendance >= 75 else 'LowAttendance' }}</span>
+          </div>
+
+          <!-- Average Marks Gauge -->
+          <div class="gauge-card">
+            <div class="gauge-svg-wrap">
+              <svg class="gauge-svg" viewBox="0 0 88 88">
+                <circle class="gauge-track" cx="44" cy="44" r="35"></circle>
+                <circle class="gauge-fill tone-{{ marks_tone }}" cx="44" cy="44" r="35" stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ marks_offset|round(2) }}"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-value">{{ result.inputs.marks }}%</span>
+                <span class="gauge-unit">Score / 100</span>
+              </div>
+            </div>
+            <div class="gauge-label">Average Marks</div>
+            <span class="gauge-chip tone-{{ marks_tone }}">{{ 'HighMarks' if result.inputs.marks >= 75 else ('AverageMarks' if result.inputs.marks >= 50 else 'LowMarks') }}</span>
+          </div>
+
+          <!-- Study Hours Gauge -->
+          <div class="gauge-card">
+            <div class="gauge-svg-wrap">
+              <svg class="gauge-svg" viewBox="0 0 88 88">
+                <circle class="gauge-track" cx="44" cy="44" r="35"></circle>
+                <circle class="gauge-fill tone-{{ hours_tone }}" cx="44" cy="44" r="35" stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ hours_offset|round(2) }}"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-value">{{ result.inputs.study_hours }}h</span>
+                <span class="gauge-unit">Target &ge;3h</span>
+              </div>
+            </div>
+            <div class="gauge-label">Study Hours</div>
+            <span class="gauge-chip tone-{{ hours_tone }}">{{ 'HighStudyHours' if result.inputs.study_hours >= 3 else 'LowStudyHours' }}</span>
+          </div>
+
+          <!-- Assignments Status Ring -->
+          <div class="gauge-card">
+            <div class="assign-ring tone-{{ assign_tone }}">
+              {% if result.inputs.assignments == 'Yes' %}
+              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              {% else %}
+              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4m0 4h.01" />
+              </svg>
+              {% endif %}
+            </div>
+            <div class="gauge-label">Assignments: {{ result.inputs.assignments }}</div>
+            <span class="gauge-chip tone-{{ assign_tone }}">{{ 'AssignmentsDone' if result.inputs.assignments == 'Yes' else 'AssignmentsPending' }}</span>
+          </div>
+        </div>
+
+        <div class="status-meta-footer">
+          <span>Inference Summary: <strong>{{ result.total_rules_fired }} of {{ result.total_rules_evaluated }}</strong> Knowledge Base rules fired</span>
+          <span>Method: <strong>Forward Chaining &amp; Priority Resolution</strong></span>
+        </div>
+      </div>
+
+      <!-- B. Facts (Predicates) Section -->
+      <div class="result-block">
+        <div class="result-block-header">
+          <div class="result-block-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span>Working Memory Facts (Predicates)</span>
+          </div>
+          <span class="result-block-badge">{{ result.facts|length }} Generated</span>
+        </div>
+        <p class="result-subdesc">
+          Formalized predicate logic assertions derived from the student's numerical and categorical inputs.
+        </p>
+        <div class="predicates-list">
+          {% for fact in result.facts %}
+          <div class="predicate-item">
+            <div class="predicate-formula">{{ fact.logic }}</div>
+            <div class="predicate-trigger">{{ fact.condition }}</div>
+            <div class="predicate-desc">{{ fact.meaning }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- C. Rules Fired (Reasoning Engine) -->
+      <div class="result-block">
+        <div class="result-block-header">
+          <div class="result-block-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Rules Fired (Reasoning)</span>
+          </div>
+          <span class="result-block-badge">{{ result.fired_rules|length }} Fired</span>
+        </div>
+        <p class="result-subdesc">
+          Evaluation across all 8 Knowledge Base rules. Highlighted rules matched the working memory facts.
+        </p>
+
+        <div class="rule-matrix">
+          {% for step in result.explanation_steps %}
+          <span class="matrix-pill {% if step.satisfied %}fired{% endif %}">
+            {{ step.rule_id }}{% if step.satisfied %} &#10003;{% endif %}
+          </span>
+          {% endfor %}
+        </div>
+
+        <div class="rules-container">
+          {% if result.fired_rules %}
+            {% for rule in result.fired_rules %}
+            <div class="rule-fired-card">
+              <div class="rule-header-row">
+                <span class="rule-id-badge">{{ rule.id }}</span>
+                <span class="rule-name">{{ rule.name }}</span>
+              </div>
+              <div class="rule-logic-box">
+                <div class="logic-if"><strong>IF:</strong> {{ rule.if_condition }}</div>
+                <div class="logic-then"><strong>THEN:</strong> {{ rule.then_conclusion }}</div>
+              </div>
+              <div class="rec-content">
+                <p><em>Reasoning advice:</em> {{ rule.advice }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div class="alert alert-info">
+              <span>No rules fired for the current facts combination.</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- D. Recommendations -->
+      <div class="result-block">
+        <div class="result-block-header">
+          <div class="result-block-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Personalized Academic Recommendations</span>
+          </div>
+          <span class="result-block-badge">{{ result.recommendations|length }} Action Items</span>
+        </div>
+        <p class="result-subdesc">
+          Prescriptive guidance deduced from all matched production rules.
+        </p>
+        <div class="recommendations-list">
+          {% if result.recommendations %}
+            {% for rec in result.recommendations %}
+            <div class="recommendation-card">
+              <div class="rec-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="rec-content">
+                <h4>{{ rec.conclusion }} (From {{ rec.rule_id }})</h4>
+                <p>{{ rec.advice }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted">No specific recommendations generated.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

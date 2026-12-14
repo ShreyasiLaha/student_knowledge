@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading | Student Knowledge-Based Expert System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="bookPageLoader" class="book-loader-overlay" role="status" aria-live="polite">
+    <div class="book-loader-stage">
+      <div class="book-3d" aria-hidden="true">
+        <div class="book-cover">
+          <div class="book-spine"></div>
+          <div class="book-base-page left">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line med"></div>
+          </div>
+          <div class="book-base-page right">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+          </div>
+        </div>
+        <div class="book-turning-pages">
+          <div class="turning-page p1">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line med"></div>
+            <div class="page-line short"></div>
+          </div>
+          <div class="turning-page p2">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+          </div>
+          <div class="turning-page p3">
+            <div class="page-line accent"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+            <div class="page-line med"></div>
+          </div>
+          <div class="turning-page p4">
+            <div class="page-line accent"></div>
+            <div class="page-line med"></div>
+            <div class="page-line"></div>
+            <div class="page-line short"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="book-loader-title">Student Knowledge-Based Expert System</div>
+        <div class="book-loader-sub" style="margin-bottom: 1.5rem;">Loading Knowledge Base &amp; Forward-Chaining Rules...</div>
+        <a href="{{ url_for('index') }}" class="btn btn-primary" style="padding: 0.6rem 1.35rem; font-size: 0.88rem;">
+          Enter System Now &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Loading Line -->
+    <div class="bottom-loading-wrap">
+      <div class="bottom-loading-meta">
+        <span id="standaloneLoaderStatus">Turning Knowledge Base Pages...</span>
+        <span id="standaloneLoaderPct">0%</span>
+      </div>
+      <div class="bottom-loading-track">
+        <div id="standaloneLoaderFill" class="bottom-loading-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const fill = document.getElementById('standaloneLoaderFill');
+      const pctText = document.getElementById('standaloneLoaderPct');
+      const statusText = document.getElementById('standaloneLoaderStatus');
+      const stages = [
+        { pct: 30, msg: 'Loading 8 IF–THEN Production Rules...' },
+        { pct: 65, msg: 'Generating Predicate Logic Thresholds...' },
+        { pct: 95, msg: 'Calibrating Inference Engine...' },
+        { pct: 100, msg: 'Ready — Launching System...' }
+      ];
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 2);
+        fill.style.width = pct + '%';
+        pctText.textContent = pct + '%';
+        for (const st of stages) {
+          if (pct <= st.pct) {
+            statusText.textContent = st.msg;
+            break;
+          }
+        }
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            window.location.href = "{{ url_for('index') }}";
+          }, 350);
+        }
+      }, 45);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Student Analysis | Student Knowledge-Based Expert System{% endblock %}
+
+{% block content %}
+<div class="section-header left" style="margin-bottom: 1.5rem;">
+  <span class="section-tag">Rule-Driven Intelligence</span>
+  <h1 class="section-title">Smart Student Analysis System</h1>
+  <p class="section-desc">
+    Simulate threshold transitions live, inspect the deterministic path to Excellent Student (Rule R2), analyze entire student batches, and compare saved profiles.
+  </p>
+</div>
+
+<!-- Mode Switcher Tabs -->
+<div class="mode-tabs" role="tablist">
+  <button type="button" class="mode-tab-btn active" data-tab="tabSimulator">
+    <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+    </svg>
+    <span>What-If Simulator &amp; Roadmap</span>
+  </button>
+  <button type="button" class="mode-tab-btn" data-tab="tabBatch">
+    <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <span>Batch Class Analyzer</span>
+  </button>
+  <button type="button" class="mode-tab-btn" data-tab="tabHistory">
+    <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+    </svg>
+    <span>Saved History &amp; Compare</span>
+  </button>
+</div>
+
+<!-- ========================================================================
+     TAB 1: LIVE WHAT-IF SIMULATOR & PATH TO EXCELLENCE
+     ======================================================================== -->
+<div id="tabSimulator" class="tab-panel active">
+  <div class="dashboard-grid">
+    <!-- Left Controls -->
+    <aside>
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Interactive What-If Controls</h2>
+          <p>Adjust sliders to watch rules flip in real time</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="simName">
+            <span>Student Name</span>
+            <span class="form-label-hint">Defaults to "Student"</span>
+          </label>
+          <input type="text" id="simName" class="form-input" value="Kabir" placeholder="Enter student name">
+        </div>
+
+        <!-- Attendance Slider -->
+        <div class="form-group slider-row">
+          <div class="slider-header">
+            <label class="form-label" for="simAttendance" style="margin-bottom: 0;">Attendance (%)</label>
+            <span id="simAttPill" class="slider-val-pill">85%</span>
+          </div>
+          <input type="range" id="simAttendance" class="range-slider" min="0" max="100" step="1" value="85">
+          <div class="slider-scale">
+            <span>0%</span>
+            <span class="threshold-mark">75% (HighAttendance)</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <!-- Marks Slider -->
+        <div class="form-group slider-row">
+          <div class="slider-header">
+            <label class="form-label" for="simMarks" style="margin-bottom: 0;">Average Marks (%)</label>
+            <span id="simMarksPill" class="slider-val-pill">60%</span>
+          </div>
+          <input type="range" id="simMarks" class="range-slider" min="0" max="100" step="1" value="60">
+          <div class="slider-scale">
+            <span>0%</span>
+            <span class="threshold-mark">50% Avg</span>
+            <span class="threshold-mark">75% High</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <!-- Study Hours Slider -->
+        <div class="form-group slider-row">
+          <div class="slider-header">
+            <label class="form-label" for="simStudyHours" style="margin-bottom: 0;">Study Hours / Day</label>
+            <span id="simHoursPill" class="slider-val-pill">2 hrs</span>
+          </div>
+          <input type="range" id="simStudyHours" class="range-slider" min="0" max="24" step="0.5" value="2">
+          <div class="slider-scale">
+            <span>0h</span>
+            <span class="threshold-mark">3h (HighStudyHours)</span>
+            <span>24h</span>
+          </div>
+        </div>
+
+        <!-- Assignments Select -->
+        <div class="form-group">
+          <label class="form-label" for="simAssignments">
+            <span>Assignments Submitted</span>
+            <span class="form-label-hint">Predicate Switch</span>
+          </label>
+          <select id="simAssignments" class="form-select">
+            <option value="Yes" selected>Yes (AssignmentsDone)</option>
+            <option value="No">No (AssignmentsPending)</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btnSaveSnapshot" class="btn btn-primary">
+            <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Save Snapshot</span>
+          </button>
+          <button type="button" id="btnResetSim" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <div id="simSaveToast" style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--status-success-text); font-weight: 600; display: none;"></div>
+
+        <!-- Quick Presets -->
+        <div class="sample-presets">
+          <div class="sample-presets-title">Load Benchmark Profile</div>
+          <div class="preset-buttons">
+            {% for s in samples %}
+            <button type="button" class="btn-preset sim-preset-btn" data-sample-id="{{ s.id }}">
+              <span class="btn-preset-name">{{ s.name }}</span>
+              <span class="btn-preset-desc">{{ s.expected_status }}</span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Live Diagnostic Output -->
+    <section id="simResultsArea" class="results-container">
+      <!-- Populated dynamically on load & slider input -->
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     TAB 2: BATCH CLASS ANALYZER
+     ======================================================================== -->
+<div id="tabBatch" class="tab-panel">
+  <div class="result-block" style="margin-bottom: 1.75rem;">
+    <div class="result-block-header">
+      <div class="result-block-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>Multi-Student Batch Input (CSV Format)</span>
+      </div>
+      <span class="result-block-badge">Name, Attendance, Marks, StudyHours, Assignments</span>
+    </div>
+
+    <p class="result-subdesc">
+      Enter one student per line using comma-separated values: <code>Name, Attendance, Marks, StudyHours, Yes/No</code>. Click <strong>Analyze Batch</strong> to run forward-chaining inference across the entire class.
+    </p>
+
+    <div class="batch-toolbar">
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <button type="button" id="btnLoadSampleBatch" class="btn btn-secondary">Load 4 Sample Records + Extra</button>
+        <button type="button" id="btnClearBatch" class="btn btn-secondary">Clear</button>
+      </div>
+      <button type="button" id="btnRunBatch" class="btn btn-primary">
+        <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>Analyze Batch</span>
+      </button>
+    </div>
+
+    <div id="batchAlert"></div>
+
+    <textarea id="batchCsvInput" class="batch-textarea" spellcheck="false">Riya, 90, 85, 4, Yes
+Arjun, 40, 35, 1, No
+Meera, 80, 30, 4, Yes
+Kabir, 85, 60, 2, Yes
+Ananya, 68, 82, 4, Yes
+Rohan, 65, 62, 2, No</textarea>
+  </div>
+
+  <div id="batchResultsArea"></div>
+</div>
+
+<!-- ========================================================================
+     TAB 3: SAVED HISTORY & SIDE-BY-SIDE COMPARE
+     ======================================================================== -->
+<div id="tabHistory" class="tab-panel">
+  <div class="result-block" style="margin-bottom: 1.75rem;">
+    <div class="result-block-header">
+      <div class="result-block-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Saved Student Snapshots (Session History)</span>
+      </div>
+      <button type="button" id="btnClearHistory" class="btn btn-secondary" style="padding: 0.4rem 0.9rem; font-size: 0.82rem;">Clear History</button>
+    </div>
+    <p class="result-subdesc">
+      Save snapshots from the <strong>What-If Simulator</strong> to build a comparison history. Select any two saved profiles below to compare predicates, fired rules, and status side-by-side.
+    </p>
+    <div id="historyListArea"></div>
+  </div>
+
+  <div id="compareArea"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/smart_analysis.js') }}"></script>
+{% endblock %}

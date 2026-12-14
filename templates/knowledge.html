@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Knowledge Base & AI Architecture | Student Expert System{% endblock %}
+
+{% block content %}
+<div class="section-header left" style="margin-bottom: 1.75rem;">
+  <span class="section-tag">System Architecture &amp; Theory</span>
+  <h1 class="section-title">Knowledge Base &amp; AI Concepts</h1>
+  <p class="section-desc">
+    Comprehensive exploration of symbolic artificial intelligence, predicate logic assertions, and forward-chaining deduction in the Student Expert System.
+  </p>
+</div>
+
+<!-- Workflow Pipeline Interactive Diagram -->
+<div class="workflow-pipeline">
+  <div class="pipe-node">
+    <div class="pipe-node-title">1. Student Input</div>
+    <div class="pipe-node-desc">Name, Att, Marks, Hours, Assignments</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">2. Input Validation</div>
+    <div class="pipe-node-desc">Range (0–100, 0–24), Data types</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">3. Predicate Gen</div>
+    <div class="pipe-node-desc">Convert to Logical Facts</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">4. Knowledge Base</div>
+    <div class="pipe-node-desc">8 Predefined IF–THEN Rules</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">5. Forward Chaining</div>
+    <div class="pipe-node-desc">Pattern Match &amp; Fire Rules</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">6. Overall Status</div>
+    <div class="pipe-node-desc">Priority Resolution</div>
+  </div>
+  <div class="pipe-arrow">&rarr;</div>
+  <div class="pipe-node">
+    <div class="pipe-node-title">7. Recommendations</div>
+    <div class="pipe-node-desc">Personalized Guidance</div>
+  </div>
+</div>
+
+<!-- The Exact Eight Rules Table -->
+<div class="result-block" style="margin-bottom: 2.5rem;">
+  <div class="result-block-header">
+    <div class="result-block-title">
+      <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      </svg>
+      <span>Production Rule Knowledge Base (Exact Eight Rules)</span>
+    </div>
+    <span class="result-block-badge">8 Rules Configured</span>
+  </div>
+
+  <p class="result-subdesc">
+    These production rules constitute the domain knowledge of our expert system. Each rule consists of an antecedent condition (IF) and a consequent conclusion (THEN) paired with academic advice.
+  </p>
+
+  <div class="knowledge-table-card">
+    <div class="table-responsive">
+      <table class="expert-table">
+        <thead>
+          <tr>
+            <th style="width: 95px;">Rule ID</th>
+            <th style="width: 280px;">IF Conditions (Antecedent)</th>
+            <th style="width: 220px;">THEN Conclusion (Consequent)</th>
+            <th>Personalized Advice</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rules %}
+          <tr>
+            <td><span class="badge-rule">{{ r.id }}</span></td>
+            <td>
+              <code>{{ r.conditions_text }}</code>
+            </td>
+            <td>
+              <strong style="color: var(--primary-navy); font-size: 0.92rem;">
+                {{ r.conclusion }}
+              </strong>
+            </td>
+            <td style="color: #475569; font-size: 0.88rem;">
+              {{ r.advice }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Predicate Logic Thresholds & Priority Resolution -->
+<div class="two-col-bento">
+  <!-- Predicate Thresholds -->
+  <div class="result-block">
+    <div class="result-block-header">
+      <div class="result-block-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <span>Predicate Generation Thresholds</span>
+      </div>
+    </div>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.87rem;">
+      <li style="padding: 0.7rem 0.9rem; background: var(--bg-subtle); border-radius: 10px; border: 1px solid var(--border-hairline);">
+        <strong>Attendance:</strong><br>
+        &bull; Attendance &ge; 75 &rarr; <code>HighAttendance</code><br>
+        &bull; Attendance &lt; 75 &rarr; <code>LowAttendance</code>
+      </li>
+      <li style="padding: 0.7rem 0.9rem; background: var(--bg-subtle); border-radius: 10px; border: 1px solid var(--border-hairline);">
+        <strong>Average Marks:</strong><br>
+        &bull; Marks &ge; 75 &rarr; <code>HighMarks</code><br>
+        &bull; Marks &ge; 50 and &lt; 75 &rarr; <code>AverageMarks</code><br>
+        &bull; Marks &lt; 50 &rarr; <code>LowMarks</code>
+      </li>
+      <li style="padding: 0.7rem 0.9rem; background: var(--bg-subtle); border-radius: 10px; border: 1px solid var(--border-hairline);">
+        <strong>Study Hours:</strong><br>
+        &bull; Hours &ge; 3 &rarr; <code>HighStudyHours</code><br>
+        &bull; Hours &lt; 3 &rarr; <code>LowStudyHours</code>
+      </li>
+      <li style="padding: 0.7rem 0.9rem; background: var(--bg-subtle); border-radius: 10px; border: 1px solid var(--border-hairline);">
+        <strong>Assignments:</strong><br>
+        &bull; Yes &rarr; <code>AssignmentsDone</code><br>
+        &bull; No &rarr; <code>AssignmentsPending</code>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Priority Resolution Hierarchy -->
+  <div class="result-block">
+    <div class="result-block-header">
+      <div class="result-block-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+        </svg>
+        <span>Overall Status Priority Hierarchy</span>
+      </div>
+    </div>
+    <p class="result-subdesc">
+      When multiple rules fire simultaneously, conflict resolution selects the primary overall status according to this exact descending priority:
+    </p>
+    <ol style="padding-left: 1.35rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: var(--primary-navy);">
+      {% for prio in priority_order %}
+      <li style="padding: 0.42rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-hairline); background: {% if loop.index == 1 %}var(--status-success-bg){% elif loop.index <= 3 %}var(--status-danger-bg){% else %}var(--bg-subtle){% endif %};">
+        {{ prio }}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<!-- Detailed Section: AI Concepts Explanation -->
+<section style="margin-bottom: 3rem;">
+  <div class="section-header left">
+    <span class="section-tag">Core Principles</span>
+    <h2 class="section-title">Fundamental AI Concepts Explained</h2>
+    <p class="section-desc">
+      A deep dive into the engineering blocks of our College AI Micro-Project.
+    </p>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Concept 1 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+      </div>
+      <h3 class="card-title">What is an Expert System?</h3>
+      <p class="card-text">
+        An <strong>Expert System (ES)</strong> is a branch of Artificial Intelligence designed to emulate the decision-making and problem-solving ability of a human specialist. Pioneered by systems like DENDRAL and MYCIN, an expert system applies heuristics, declarative domain knowledge, and logical rules to solve diagnostic tasks deterministically.
+      </p>
+    </div>
+
+    <!-- Concept 2 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h3 class="card-title">Knowledge Base</h3>
+      <p class="card-text">
+        The <strong>Knowledge Base (KB)</strong> contains specialized domain rules and facts obtained from academic domain experts. Unlike imperative software where logic is buried in control flows, the knowledge base separates domain logic into clean declarative statements that can be inspected or expanded.
+      </p>
+    </div>
+
+    <!-- Concept 3 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+        </svg>
+      </div>
+      <h3 class="card-title">Working Memory (Facts)</h3>
+      <p class="card-text">
+        The <strong>Working Memory</strong> stores dynamic session facts describing the current situation. Whenever a student's metrics are submitted, the system converts raw numbers into symbolic predicates (e.g., <code>HighAttendance(Riya)</code>) and stores them in working memory for the inference engine.
+      </p>
+    </div>
+
+    <!-- Concept 4 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Inference Engine</h3>
+      <p class="card-text">
+        The <strong>Inference Engine</strong> acts as the reasoning core of the expert system. It decouples reasoning from domain data by systematically evaluating rules against working memory, performing conflict resolution, and firing satisfied rules to derive conclusions and guidance.
+      </p>
+    </div>
+
+    <!-- Concept 5 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+        </svg>
+      </div>
+      <h3 class="card-title">Predicate Logic</h3>
+      <p class="card-text">
+        <strong>Predicate Logic</strong> is a formal mathematical framework that uses predicates to assert properties of entities. In this project, expressions like <code>LowMarks(Arjun)</code> formalize academic states into precise truth-valued atoms suitable for logical deduction.
+      </p>
+    </div>
+
+    <!-- Concept 6 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+      </div>
+      <h3 class="card-title">Production Rules</h3>
+      <p class="card-text">
+        <strong>Production Rules</strong> are formalized conditional statements structured as <em>IF [conditions] THEN [consequent]</em>. When the antecedent conditions are fully matched by the asserted facts in working memory, the rule triggers and produces its conclusion and advice.
+      </p>
+    </div>
+
+    <!-- Concept 7 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+        </svg>
+      </div>
+      <h3 class="card-title">Forward Chaining</h3>
+      <p class="card-text">
+        <strong>Forward Chaining</strong> is a data-driven reasoning method. It starts with known data points (attendance, marks, study hours), asserts derived facts, matches production rules, and deduces all applicable conclusions—contrasting with goal-driven backward chaining.
+      </p>
+    </div>
+
+    <!-- Concept 8 -->
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Explanation Facility</h3>
+      <p class="card-text">
+        The <strong>Explanation Facility</strong> provides auditability and justification for conclusions. It answers "Why was this advice given?" by revealing the exact predicates generated, rules satisfied, and conflict resolution rules applied.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

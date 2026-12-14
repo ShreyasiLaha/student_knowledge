@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Student Knowledge-Based Expert System{% endblock %}
+
+{% block content %}
+<!-- Split Bento Hero Section -->
+<section class="hero-bento">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>College AI Micro-Project &bull; Symbolic Rule Engine</span>
+    </div>
+
+    <h1 class="hero-title">
+      Student Knowledge-Based <br>
+      <span class="text-gradient">Expert System</span>
+    </h1>
+
+    <p class="hero-subtitle-lead">An Intelligent Rule-Based Academic Analysis System</p>
+
+    <p class="hero-subtitle">
+      Evaluate student academic profiles using formal predicate logic, eight expert-crafted production rules, and a deterministic forward-chaining inference engine with full reasoning transparency.
+    </p>
+
+    <div class="hero-actions">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+        <span>Explore System</span>
+      </a>
+      <a href="{{ url_for('knowledge') }}" class="btn btn-secondary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>Knowledge Base &amp; Rules</span>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <strong>{{ rules_count }} Rules</strong>
+        <span>Production Knowledge Base</span>
+      </div>
+      <div class="hero-stat-item">
+        <strong>5 Inputs</strong>
+        <span>Academic Parameters</span>
+      </div>
+      <div class="hero-stat-item">
+        <strong>100%</strong>
+        <span>Deterministic Reasoning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Inference Preview Card -->
+  <div class="hero-preview-card">
+    <div class="preview-header">
+      <div class="preview-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="preview-tag">ForwardChaining.py &bull; Sample Trace</span>
+    </div>
+
+    <div class="preview-metrics-row">
+      <div class="preview-metric-box">
+        <small>Attendance</small>
+        <strong>90% (&ge; 75%)</strong>
+      </div>
+      <div class="preview-metric-box">
+        <small>Average Marks</small>
+        <strong>85% (&ge; 75%)</strong>
+      </div>
+      <div class="preview-metric-box">
+        <small>Study Hours</small>
+        <strong>4 hrs/day</strong>
+      </div>
+      <div class="preview-metric-box">
+        <small>Assignments</small>
+        <strong>Submitted (Yes)</strong>
+      </div>
+    </div>
+
+    <div class="preview-logic-trace">
+      <div><span class="pred">FACTS:</span> HighAttendance(Riya), HighMarks(Riya), AssignmentsDone(Riya)</div>
+      <div><span class="rule">MATCH:</span> Rule R2 [HighAttendance &and; HighMarks &and; AssignmentsDone]</div>
+      <div><span class="res">INFER:</span> Status = Excellent Student</div>
+    </div>
+
+    <div class="preview-output-pill">
+      <span>Priority Outcome</span>
+      <strong>Excellent Student &bull; R2 Fired</strong>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section style="margin-bottom: 4rem;">
+  <div class="section-header">
+    <span class="section-tag">Inference Pipeline</span>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-desc">
+      From raw student performance indicators to formalized logical assertions and deterministic academic advice.
+    </p>
+  </div>
+
+  <div class="workflow-bento-grid">
+    <div class="workflow-bento-card">
+      <div>
+        <div class="step-num-pill">01</div>
+        <h4>Academic Metrics</h4>
+        <p>Collects Student Name, Attendance (%), Marks (%), Study Hours/Day, and Assignment status with range validation.</p>
+      </div>
+      <span class="step-badge">Input Validation</span>
+    </div>
+
+    <div class="workflow-bento-card">
+      <div>
+        <div class="step-num-pill">02</div>
+        <h4>Predicate Facts</h4>
+        <p>Converts numerical inputs into symbolic predicates like <code>HighAttendance(s)</code> and <code>LowMarks(s)</code>.</p>
+      </div>
+      <span class="step-badge">Working Memory</span>
+    </div>
+
+    <div class="workflow-bento-card">
+      <div>
+        <div class="step-num-pill">03</div>
+        <h4>Rule Matching</h4>
+        <p>Evaluates all 8 predefined IF–THEN production rules in the Knowledge Base against asserted predicates.</p>
+      </div>
+      <span class="step-badge">Knowledge Base</span>
+    </div>
+
+    <div class="workflow-bento-card">
+      <div>
+        <div class="step-num-pill">04</div>
+        <h4>Forward Chaining</h4>
+        <p>Fires every matching rule simultaneously to capture all relevant academic conclusions and advice.</p>
+      </div>
+      <span class="step-badge">Deductive Firing</span>
+    </div>
+
+    <div class="workflow-bento-card">
+      <div>
+        <div class="step-num-pill">05</div>
+        <h4>Priority &amp; Advice</h4>
+        <p>Applies the priority hierarchy to pick the Overall Status and renders the full explanation trace.</p>
+      </div>
+      <span class="step-badge">Explanation Facility</span>
+    </div>
+  </div>
+</section>
+
+<!-- Key Features Section -->
+<section style="margin-bottom: 4rem;">
+  <div class="section-header">
+    <span class="section-tag">System Capabilities</span>
+    <h2 class="section-title">Key Features</h2>
+    <p class="section-desc">
+      A transparent, deterministic expert system engineered without unpredictable black-box models or external APIs.
+    </p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Strict Rule Determinism</h3>
+      <p class="card-text">
+        Every evaluation is 100% reproducible. Results stem strictly from the eight verified production rules with zero probabilistic guesswork.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Transparent Explanation Facility</h3>
+      <p class="card-text">
+        Inspect every reasoning step: from raw metrics and visual gauges to working memory facts, fired rules, and priority conflict resolution.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Multi-Rule Firing</h3>
+      <p class="card-text">
+        Multiple rules trigger concurrently (e.g., Attendance Shortage + At Risk + Incomplete Assignments) for complete diagnostic coverage.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Visual Academic Gauges</h3>
+      <p class="card-text">
+        Interactive radial meters visualize Attendance, Average Marks, Daily Study Hours, and Assignment status against exact thresholds.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Rigorous Input Validation</h3>
+      <p class="card-text">
+        Enforces strict domain bounds: Attendance (0–100), Marks (0–100), Study Hours (0–24), with automatic fallback to "Student" if unnamed.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Pre-Configured Benchmarks</h3>
+      <p class="card-text">
+        One-click sample records (Riya, Arjun, Meera, Kabir) let you demonstrate all rule interactions and edge conditions immediately.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- AI Concepts Used Section -->
+<section style="margin-bottom: 4rem;">
+  <div class="section-header">
+    <span class="section-tag">Theoretical Foundations</span>
+    <h2 class="section-title">AI Concepts Used</h2>
+    <p class="section-desc">
+      Core principles of Symbolic Artificial Intelligence and Knowledge-Based Systems applied to academic diagnostics.
+    </p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      </div>
+      <h3 class="card-title">Knowledge Base (KB)</h3>
+      <p class="card-text">
+        Domain expertise encoded as eight declarative IF–THEN production rules representing institutional academic evaluation criteria.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+        </svg>
+      </div>
+      <h3 class="card-title">Working Memory (Facts)</h3>
+      <p class="card-text">
+        Dynamic session memory storing the asserted predicates generated from student inputs during an inference cycle.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Inference Engine</h3>
+      <p class="card-text">
+        The reasoning core executing forward chaining, matching working memory assertions against rule antecedents to infer outcomes.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+        </svg>
+      </div>
+      <h3 class="card-title">Predicate Logic</h3>
+      <p class="card-text">
+        Symbolic assertions like <code>HighAttendance(s)</code> and <code>LowMarks(s)</code> expressing student properties formally.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+        </svg>
+      </div>
+      <h3 class="card-title">Forward Chaining</h3>
+      <p class="card-text">
+        Data-driven reasoning that begins with known facts and applies matching rules sequentially to deduce all valid conclusions.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="card-title">Explanation Facility</h3>
+      <p class="card-text">
+        Justifies every deduction by exposing active predicates, triggered rules, and priority conflict resolution in plain view.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Call To Action -->
+<section class="cta-banner">
+  <h2 style="font-size: 1.9rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em;">Ready to Analyze Student Performance?</h2>
+  <p style="color: #cbd5e1; max-width: 580px; margin: 0 auto 1.6rem; font-size: 0.98rem;">
+    Open the Student Analysis Dashboard to evaluate records, inspect interactive metric gauges, and trace forward-chaining deduction live.
+  </p>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+    <span>Launch Student Dashboard</span>
+    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+    </svg>
+  </a>
+</section>
+{% endblock %}
