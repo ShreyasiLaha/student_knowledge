@@ -281,6 +281,15 @@ class TestWebApp(unittest.TestCase):
         self.assertEqual(cfg['rewrites'][0]['destination'], '/api/index')
         self.assertIn('api/index.py', cfg['functions'])
 
+        # Verify public/static assets exist and match static/ for Vercel CDN
+        root_dir = os.path.dirname(__file__)
+        for rel in ['css/style.css', 'js/script.js', 'js/smart_analysis.js']:
+            src_path = os.path.join(root_dir, 'static', rel)
+            pub_path = os.path.join(root_dir, 'public', 'static', rel)
+            self.assertTrue(os.path.exists(pub_path), f"Missing {pub_path}")
+            with open(src_path, 'rb') as f1, open(pub_path, 'rb') as f2:
+                self.assertEqual(f1.read(), f2.read(), f"Mismatch for {rel}")
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -184,6 +184,7 @@
           setTimeout(() => {
             loader.classList.add('is-hidden');
             loader.setAttribute('aria-hidden', 'true');
+            setTimeout(() => { loader.style.display = 'none'; }, 460);
           }, 180);
         }
       }, 40);
@@ -195,6 +196,7 @@
         pctText.textContent = '100%';
         loader.classList.add('is-hidden');
         loader.setAttribute('aria-hidden', 'true');
+        setTimeout(() => { loader.style.display = 'none'; }, 460);
       }, 2600);
 
       // Subtle staggered entrance reveal for bento cards
